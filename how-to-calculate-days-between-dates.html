@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Calculate the Days Between Two Dates (Deadlines, Visas and Notice Periods) | SSToolHub</title>
+<meta name="description" content="Counting days between two dates looks simple until leap years, 31-day months and the off-by-one error get involved. The method, two worked examples, and how to handle working days and deadlines.">
+<link rel="canonical" href="https://toolkaro.github.io/how-to-calculate-days-between-dates.html">
+<meta property="og:title" content="How to Calculate the Days Between Two Dates (Deadlines, Visas and Notice Periods) | SSToolHub">
+<meta property="og:description" content="Counting days between two dates looks simple until leap years, 31-day months and the off-by-one error get involved. The method, two worked examples, and how to handle working days and deadlines.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolkaro.github.io/how-to-calculate-days-between-dates.html">
+<meta property="og:image" content="https://toolkaro.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Calculate the Days Between Two Dates (Deadlines, Visas and Notice Periods) | SSToolHub">
+<meta name="twitter:description" content="Counting days between two dates looks simple until leap years, 31-day months and the off-by-one error get involved. The method, two worked examples, and how to handle working days and deadlines.">
+<meta name="twitter:image" content="https://toolkaro.github.io/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta name="theme-color" content="#0b3d2e">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--green:#0e9f6e;--dark:#0b3d2e;--ink:#12211b;--mut:#5a6f66;--bg:#f6faf8;--card:#ffffff;--line:#dcebe4;--amber:#ffb020}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--green);text-decoration:none}
+header.site{background:var(--dark);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+.logo{font-size:24px;font-weight:800;color:#fff}.logo span{color:var(--amber)}
+header.site nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+header.site nav a{color:#cfe8dc;font-size:15px}
+.hero{background:linear-gradient(135deg,var(--dark),#0e6e4c);color:#fff;padding:44px 18px 36px;text-align:center}
+.hero h1{font-size:32px;margin-bottom:8px}.hero p{color:#d5efe3;font-size:17px}
+.hero .search{max-width:520px;margin:20px auto 0;display:flex}
+.hero .search input{flex:1;padding:13px 16px;border:none;border-radius:10px 0 0 10px;font-size:16px}
+.hero .search span{background:var(--amber);color:#231a00;padding:13px 18px;border-radius:0 10px 10px 0;font-weight:700}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:8px}
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:block;color:var(--ink);transition:.15s}
+.tool-card:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:0 8px 22px rgba(11,61,46,.10)}
+.tool-card .ic{font-size:30px}
+.tool-card h3{font-size:17px;margin:8px 0 4px;color:var(--dark)}
+.tool-card p{font-size:13.5px;color:var(--mut)}
+h1.page{font-size:27px;color:var(--dark);margin:6px 0 4px}
+.sub{color:var(--mut);margin-bottom:18px}
+.crumbs{font-size:13px;color:var(--mut);margin-top:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px}
+label{display:block;font-weight:600;margin:12px 0 5px;font-size:14.5px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:9px;font-size:16px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);border-color:var(--green)}
+.btn{background:var(--green);color:#fff;border:none;padding:13px 22px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;width:100%}
+.btn:hover{background:#0b855c}
+.btn.alt{background:var(--dark)}
+.result{background:#eafaf2;border:1.5px solid var(--green);border-radius:12px;padding:16px 18px;margin-top:18px;display:none}
+.result.show{display:block}
+.result .big{font-size:26px;font-weight:800;color:var(--dark)}
+.result table{width:100%;border-collapse:collapse;margin-top:8px}
+.result td{padding:5px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.result td:last-child{text-align:right;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--green)}
+input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--green);border-radius:9px;background:#f2fbf7}
+.chk{display:flex;gap:8px;align-items:center;margin:7px 0;font-weight:500}
+.chk input{width:18px;height:18px;accent-color:var(--green)}
+.prose h2{font-size:21px;color:var(--dark);margin:22px 0 8px}
+.prose p,.prose li{color:#33463d;font-size:15.5px}
+.prose ul,.prose ol{margin:6px 0 6px 20px}
+.faq{border-top:1px solid var(--line);padding:12px 2px}
+.faq b{color:var(--dark)}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+footer.site{background:var(--dark);color:#cfe8dc;padding:28px 18px;text-align:center;font-size:14px;margin-top:10px}
+footer.site a{color:#fff;margin:0 8px}
+canvas{max-width:100%}
+img.prev{max-width:100%;border-radius:10px;border:1px solid var(--line)}
+.small{font-size:13px;color:var(--mut)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolkaro.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Calculate Days Between Two Dates", "item": "https://toolkaro.github.io/how-to-calculate-days-between-dates.html"}]}</script>
+<meta name="google-adsense-account" content="ca-pub-8941167698354547">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8941167698354547" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site">
+<a class="logo" href="/">SSToolHub<span>.</span></a>
+<nav><a href="/">All Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+</header>
+<div class="wrap"><div class="crumbs"><a href="/">Home</a> › Guides › Calculate Days Between Two Dates</div><h1 class="page">How to Calculate the Days Between Two Dates (Deadlines, Visas and Notice Periods)</h1><div class="panel prose"><p>How many days until the exam? How long is a 90-day visa valid? When exactly does a 30-day notice period end? Counting days between two dates looks like primary-school arithmetic, until you try it: months have 28, 29, 30 or 31 days, leap years add a day, and the answer changes by one depending on whether you count the starting day. This guide explains the method, works through two real examples, and covers the traps that catch even careful people.</p>
+ <h2>What "days between" actually means</h2>
+ <p>When you ask for the days between two dates, you normally want the <b>difference</b>: how many days you must move forward from the first date to reach the second. From 1 March to 2 March is <b>1 day</b>, not 2 — you count the steps, not the dates themselves. This is the convention used by airlines, banks, visa offices and notice periods. The only common exception is counting days <b>inclusive</b>, where both the first and last day count — a hospital stay or a hotel booking, for example. If a document does not say "inclusive", assume the simple difference.</p>
+ <h2>The method, step by step</h2>
+ <ol>
+ <li>Write down the start date and the end date.</li>
+ <li>Count the remaining days in the start month, then add the full months in between, then add the days into the end month.</li>
+ <li>Remember that 2026 is not a leap year, but 2028 is — February has 29 days in a leap year, 28 in every other year.</li>
+ <li>Check the result backwards: add the day total to the start date and see if you land on the end date.</li>
+ </ol>
+ <h2>A worked example — an exam countdown</h2>
+ <p>Suppose today is <b>30 November 2026</b> and an exam is on <b>20 June 2027</b>. Count month by month: from 30 November to 31 December is 31 days; January adds 31 (total 62); February 2027 is not a leap year, so it adds 28 (total 90); March adds 31 (total 121); April adds 30 (total 151); May adds 31 (total 182); and 20 days into June brings the total to <b>202 days</b>. That is your study window: 202 days, or about 29 weeks. The <a href="/date-difference-calculator.html">Date Difference Calculator</a> gives the same answer instantly — and it also tells you the span in weeks, months and years, which is useful for planning a revision timetable.</p>
+ <h2>A second example — a 90-day visa window</h2>
+ <p>Suppose a visa is issued on <b>5 February 2027</b> and is "valid for entry within 90 days". Count forward from the issue date: February 2027 has 28 days, so 23 days remain in February after the 5th; 31 days of March bring the count to 54; 30 days of April bring it to 84; and 6 more days into May reach 90. The window therefore ends on <b>6 May 2027</b> — you must enter on or before that date. The same method settles any countdown: a 60-day notice given on 10 March ends on 9 May, and a 180-day validity from 1 February ends on 31 July. Put the start date and the end date in the calculator and the day total appears instantly, leap days included.</p>
+ <h2>Leap years — the quiet extra day</h2>
+ <p>A leap year is a year divisible by 4, except century years, which are leap years only if divisible by 400. So <b>2024 and 2028 are leap years, 2027 is not, and 2100 will not be</b>. The extra day falls on 29 February, so it only affects spans that include that date. A 365-day span from 1 March 2027 to 1 March 2028 is 365 days — no leap day inside it — but a span from 1 January 2028 to 1 January 2029 is 366 days, because it contains 29 February 2028. If your count crosses a February, check whether the year is a leap year before you trust the arithmetic.</p>
+ <h2>Calendar days vs working days</h2>
+ <p>Most deadlines — visas, exam dates, notice periods — count <b>calendar days</b>, including weekends and public holidays. Some legal and office deadlines count <b>working days</b> instead, and the document will say so explicitly: "10 working days" means weekends do not count. As a rough estimate, working days are about <b>five sevenths</b> of calendar days: 30 calendar days is roughly 21 working days, and 90 calendar days is roughly 64 working days. That is an estimate only — for anything official, count the working days on a real calendar, skipping the weekends and the holidays that apply in your country.</p>
+ <h2>The off-by-one error</h2>
+ <p>The single most common mistake is counting the start day as day one. If a notice is given on 15 April and runs for 30 days, the end date is <b>15 May</b> — April has 30 days, so 15 days remain in April after the 15th and 15 more days into May make 30. People who count 15 April as day one land on 14 May, one day early, and a one-day error on a deadline is the same as a hundred-day error: the deadline has passed. Whenever a date matters, check it backwards — add the day total to the start date and confirm you land on the end date.</p>
+ <h2>Common mistakes</h2>
+ <ul>
+ <li><b>Multiplying months by 30.</b> January to April is 90 days, but June to September is 92. Months are not equal; count the real calendar.</li>
+ <li><b>Forgetting leap years.</b> Any span crossing a February in a leap year is one day longer than the same span in an ordinary year.</li>
+ <li><b>Counting the start day.</b> The difference between two dates counts the steps, not the dates — 1 March to 2 March is one day.</li>
+ <li><b>Mixing calendar days and working days.</b> A "30-day" deadline and a "30-working-day" deadline differ by about nine days. Read the document.</li>
+ <li><b>Trusting a rough guess.</b> For a visa, a notice or an exam, use the calculator and check the result backwards. A guess costs nothing until it is wrong.</li>
+ </ul>
+ <p>Count any span now with the free <a href="/date-difference-calculator.html">Date Difference Calculator</a> — and if you need an age on a particular date, the <a href="/age-calculator.html">Age Calculator</a> does the same calendar arithmetic for birthdays.</p></div></div>
+<footer class="site">
+<div style="max-width:1000px;margin:0 auto 22px;text-align:left">
+<h2 style="color:#fff;font-size:19px;margin-bottom:10px">Free Tools</h2>
+<p style="line-height:2"><a href="/age-calculator.html">Age Calculator</a> · <a href="/compress-image-to-kb.html">Compress Image to KB</a> · <a href="/image-compressor.html">Image Compressor</a> · <a href="/passport-size-photo-maker.html">Passport Size Photo Maker</a> · <a href="/marks-percentage-calculator.html">Marks Percentage Calculator</a> · <a href="/percentage-calculator.html">Percentage Calculator</a> · <a href="/password-generator.html">Password Generator</a> · <a href="/qr-code-generator.html">QR Code Generator</a> · <a href="/word-counter.html">Word Counter</a> · <a href="/emi-calculator.html">EMI Calculator</a> · <a href="/date-difference-calculator.html">Date Difference Calculator</a> · <a href="/bmi-calculator.html">BMI Calculator</a> · <a href="/currency-converter.html">Currency Converter</a> · <a href="/zakat-calculator.html">Zakat Calculator</a> · <a href="/unit-converter.html">Unit Converter</a> · <a href="/compound-interest-calculator.html">Compound Interest Calculator</a> · <a href="/image-resizer.html">Image Resizer</a></p>
+<p style="margin-top:10px;line-height:2"><b style="color:#fff">Guides:</b> <a href="/how-to-compress-photo-to-exact-kb.html">Compress a Photo to an Exact KB Size</a> · <a href="/how-to-make-passport-photo-at-home.html">Make a Passport Photo at Home</a> · <a href="/how-emi-is-calculated.html">How EMI Is Calculated</a> · <a href="/how-to-create-a-strong-password.html">Create a Strong Password</a> · <a href="/how-to-calculate-percentage-from-marks.html">Calculate Percentage from Marks</a> · <a href="/how-to-check-age-for-job-cutoff.html">Check Your Age Against a Job Cut-Off</a> · <a href="/how-to-make-qr-code-for-shop.html">Make a QR Code for Your Shop or Menu</a> · <a href="/how-to-count-words-for-essay.html">Count Words for an Essay or Assignment</a> · <a href="/how-to-calculate-days-between-dates.html">Calculate Days Between Two Dates</a></p>
+</div>
+<p><b style="color:#fff">SSToolHub</b> — Free Online Tools — Fast, Private, No Sign-Up</p>
+<p style="margin-top:8px"><a href="/about.html">About</a>·<a href="/privacy-policy.html">Privacy Policy</a>·<a href="/terms.html">Terms of Use</a>·<a href="/disclaimer.html">Disclaimer</a>·<a href="/contact.html">Contact</a></p>
+<p style="margin-top:8px;color:#8fb8a6">Every tool runs in your browser. Your files and data never leave your device.</p>
+<p style="margin-top:8px;color:#8fb8a6;font-size:13px">Featured on <a href="https://fazier.com" target="_blank" rel="noopener" style="color:#8fb8a6;margin:0;text-decoration:underline">Fazier</a></p>
+</footer>
+<script></script>
+</body>
+</html>

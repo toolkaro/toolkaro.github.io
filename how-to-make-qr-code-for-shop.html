@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Make a QR Code for Your Shop or Menu (Free, and It Never Expires) | SSToolHub</title>
+<meta name="description" content="A QR code turns your shop counter or table into a link: customers scan it and reach your menu, WhatsApp or payment page. How to make one, print it so it scans every time, and the mistakes to avoid.">
+<link rel="canonical" href="https://toolkaro.github.io/how-to-make-qr-code-for-shop.html">
+<meta property="og:title" content="How to Make a QR Code for Your Shop or Menu (Free, and It Never Expires) | SSToolHub">
+<meta property="og:description" content="A QR code turns your shop counter or table into a link: customers scan it and reach your menu, WhatsApp or payment page. How to make one, print it so it scans every time, and the mistakes to avoid.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toolkaro.github.io/how-to-make-qr-code-for-shop.html">
+<meta property="og:image" content="https://toolkaro.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Make a QR Code for Your Shop or Menu (Free, and It Never Expires) | SSToolHub">
+<meta name="twitter:description" content="A QR code turns your shop counter or table into a link: customers scan it and reach your menu, WhatsApp or payment page. How to make one, print it so it scans every time, and the mistakes to avoid.">
+<meta name="twitter:image" content="https://toolkaro.github.io/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<meta name="theme-color" content="#0b3d2e">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--green:#0e9f6e;--dark:#0b3d2e;--ink:#12211b;--mut:#5a6f66;--bg:#f6faf8;--card:#ffffff;--line:#dcebe4;--amber:#ffb020}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--green);text-decoration:none}
+header.site{background:var(--dark);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+.logo{font-size:24px;font-weight:800;color:#fff}.logo span{color:var(--amber)}
+header.site nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+header.site nav a{color:#cfe8dc;font-size:15px}
+.hero{background:linear-gradient(135deg,var(--dark),#0e6e4c);color:#fff;padding:44px 18px 36px;text-align:center}
+.hero h1{font-size:32px;margin-bottom:8px}.hero p{color:#d5efe3;font-size:17px}
+.hero .search{max-width:520px;margin:20px auto 0;display:flex}
+.hero .search input{flex:1;padding:13px 16px;border:none;border-radius:10px 0 0 10px;font-size:16px}
+.hero .search span{background:var(--amber);color:#231a00;padding:13px 18px;border-radius:0 10px 10px 0;font-weight:700}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:8px}
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:block;color:var(--ink);transition:.15s}
+.tool-card:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:0 8px 22px rgba(11,61,46,.10)}
+.tool-card .ic{font-size:30px}
+.tool-card h3{font-size:17px;margin:8px 0 4px;color:var(--dark)}
+.tool-card p{font-size:13.5px;color:var(--mut)}
+h1.page{font-size:27px;color:var(--dark);margin:6px 0 4px}
+.sub{color:var(--mut);margin-bottom:18px}
+.crumbs{font-size:13px;color:var(--mut);margin-top:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px}
+label{display:block;font-weight:600;margin:12px 0 5px;font-size:14.5px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:9px;font-size:16px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);border-color:var(--green)}
+.btn{background:var(--green);color:#fff;border:none;padding:13px 22px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;width:100%}
+.btn:hover{background:#0b855c}
+.btn.alt{background:var(--dark)}
+.result{background:#eafaf2;border:1.5px solid var(--green);border-radius:12px;padding:16px 18px;margin-top:18px;display:none}
+.result.show{display:block}
+.result .big{font-size:26px;font-weight:800;color:var(--dark)}
+.result table{width:100%;border-collapse:collapse;margin-top:8px}
+.result td{padding:5px 4px;border-bottom:1px solid var(--line);font-size:15px}
+.result td:last-child{text-align:right;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--green)}
+input[type=file]{width:100%;padding:10px;border:1.5px dashed var(--green);border-radius:9px;background:#f2fbf7}
+.chk{display:flex;gap:8px;align-items:center;margin:7px 0;font-weight:500}
+.chk input{width:18px;height:18px;accent-color:var(--green)}
+.prose h2{font-size:21px;color:var(--dark);margin:22px 0 8px}
+.prose p,.prose li{color:#33463d;font-size:15.5px}
+.prose ul,.prose ol{margin:6px 0 6px 20px}
+.faq{border-top:1px solid var(--line);padding:12px 2px}
+.faq b{color:var(--dark)}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+footer.site{background:var(--dark);color:#cfe8dc;padding:28px 18px;text-align:center;font-size:14px;margin-top:10px}
+footer.site a{color:#fff;margin:0 8px}
+canvas{max-width:100%}
+img.prev{max-width:100%;border-radius:10px;border:1px solid var(--line)}
+.small{font-size:13px;color:var(--mut)}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolkaro.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Make a QR Code for Your Shop or Menu", "item": "https://toolkaro.github.io/how-to-make-qr-code-for-shop.html"}]}</script>
+<meta name="google-adsense-account" content="ca-pub-8941167698354547">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8941167698354547" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site">
+<a class="logo" href="/">SSToolHub<span>.</span></a>
+<nav><a href="/">All Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
+</header>
+<div class="wrap"><div class="crumbs"><a href="/">Home</a> › Guides › Make a QR Code for Your Shop or Menu</div><h1 class="page">How to Make a QR Code for Your Shop or Menu (Free, and It Never Expires)</h1><div class="panel prose"><p>A customer walks into your shop, points their phone at a small printed square on the counter, and your menu, your WhatsApp number or your payment page opens instantly — no typing, no searching, no paper menu to hand out. That square is a <b>QR code</b>, and it costs nothing to make. This guide explains what a QR code is, what yours should point to, how to create and print one that scans every time, and the mistakes that make codes unreadable.</p>
+ <h2>What a QR code actually is</h2>
+ <p>A QR code — short for <b>Quick Response code</b> — is a two-dimensional barcode that a phone camera can read in a fraction of a second. It was invented in <b>1994 by Denso Wave in Japan</b>, originally to track car parts in factories, and it spread to phones because it can hold far more information than a traditional barcode: a web link, a phone number, a text message, a Wi-Fi password, or payment details. Today every modern phone reads QR codes directly from its camera app, with no special app needed. The code itself is just a pattern of black squares on white — it contains your link, nothing else, and it never expires or stops working on its own.</p>
+ <h2>What should your code point to?</h2>
+ <p>Before you generate anything, decide on <b>one purpose per code</b>. A code that points to your menu should point only to your menu; a code for payments should point only to your payment page. The most useful destinations for a small shop or restaurant are: a menu page (your own page, a Facebook page, or a Google Drive link); your WhatsApp number, using a link in the form <b>wa.me/92XXXXXXXXXX</b> so the chat opens directly; a payment link for your bank or wallet; your Google Maps location so new customers can find you; and a Google review page so happy customers can leave a review in two taps. If the link you want to share is very long, shorten it first — a shorter link makes a simpler, less dense code that is easier to scan.</p>
+ <h2>Step by step: make your code</h2>
+ <ol>
+ <li>Decide what the code should open — menu, WhatsApp, payment or location.</li>
+ <li>Open the <a href="/qr-code-generator.html">QR Code Generator</a> and paste the link or text.</li>
+ <li>Download the code as a <b>PNG image</b> — this keeps it sharp at any size.</li>
+ <li>Print it on white paper, or save it to show on a phone or tablet screen.</li>
+ <li><b>Test it yourself</b> with two or three different phones before you print a hundred copies.</li>
+ </ol>
+ <h2>A worked example — a dhaba menu</h2>
+ <p>Take a small dhaba with a printed menu that changes with prices. The owner puts the menu on a free page, copies its link, and generates a QR code. He prints the code at <b>5 cm by 5 cm</b> on a small table tent for each table, with the words "Menu dekhnay ke liye scan karein" underneath. A customer scans it from across the table and the menu opens. Because the code is 5 cm wide, it scans comfortably from about <b>50 cm away</b> — roughly an arm's length — which is exactly the distance of a person sitting at the table. He prints five tents for five tables, and when prices change he updates the menu page: the code never needs reprinting, because it points to the same page.</p>
+ <h2>Printing so it scans every time</h2>
+ <p>Three rules decide whether a code scans. <b>Size:</b> print at least <b>2 cm by 2 cm</b> for a code that is scanned at arm's length. As a rough guide, a code scans from about <b>ten times its width</b> away — a 2 cm code scans from about 20 cm, a 5 cm code from about 50 cm, and a 10 cm code from about a metre. A code on a shop board meant to be scanned from the street needs to be much larger. <b>Contrast:</b> print black on white, or as close to it as possible. Coloured codes on coloured backgrounds, or a code printed over a photograph, often fail. <b>Quiet zone:</b> leave a clear white border around the code, about as wide as four of its little squares. Codes crammed against the edge of a sticker or squeezed between two pictures scan badly. Finally, avoid glossy lamination that throws a bright reflection across the code, and always test the finished print — a code that looks fine on screen can fail on paper.</p>
+ <h2>Static vs dynamic codes — the honest difference</h2>
+ <p>The code this tool makes is a <b>static</b> code: the link is baked into the pattern forever, it costs nothing, needs no account, and never expires. That is all most small shops need, because a menu page or a WhatsApp number rarely changes. The alternative is a <b>dynamic</b> code, sold by subscription services: it points to the service's own short link, so you can change where it leads later and count how many people scanned it. Dynamic codes are useful for a large campaign that must be measured — but for a shop counter or a table tent, a free static code does the same job, and nobody can switch it off on you later.</p>
+ <h2>Common mistakes</h2>
+ <ul>
+ <li><b>Printing too small.</b> A 1 cm code on a business card will not scan from across a table. Size it for the distance people will actually scan from.</li>
+ <li><b>Linking to a page that later disappears.</b> If you link to a Facebook post that gets deleted, the code becomes useless. Link to a stable page you control.</li>
+ <li><b>Not testing before printing.</b> One test scan with your own phone before you print fifty copies costs nothing; reprinting costs money.</li>
+ <li><b>Putting the code on a curved surface.</b> A code wrapped around a cup or a bottle distorts and often fails. Flat surfaces only.</li>
+ <li><b>Forgetting the words underneath.</b> Many customers do not know what a QR code is. A line like "Scan for menu" or "Scan to order on WhatsApp" doubles the number of people who use it.</li>
+ </ul>
+ <p>Make yours now with the free <a href="/qr-code-generator.html">QR Code Generator</a> — paste your link, download the image, and print it.</p></div></div>
+<footer class="site">
+<div style="max-width:1000px;margin:0 auto 22px;text-align:left">
+<h2 style="color:#fff;font-size:19px;margin-bottom:10px">Free Tools</h2>
+<p style="line-height:2"><a href="/age-calculator.html">Age Calculator</a> · <a href="/compress-image-to-kb.html">Compress Image to KB</a> · <a href="/image-compressor.html">Image Compressor</a> · <a href="/passport-size-photo-maker.html">Passport Size Photo Maker</a> · <a href="/marks-percentage-calculator.html">Marks Percentage Calculator</a> · <a href="/percentage-calculator.html">Percentage Calculator</a> · <a href="/password-generator.html">Password Generator</a> · <a href="/qr-code-generator.html">QR Code Generator</a> · <a href="/word-counter.html">Word Counter</a> · <a href="/emi-calculator.html">EMI Calculator</a> · <a href="/date-difference-calculator.html">Date Difference Calculator</a> · <a href="/bmi-calculator.html">BMI Calculator</a> · <a href="/currency-converter.html">Currency Converter</a> · <a href="/zakat-calculator.html">Zakat Calculator</a> · <a href="/unit-converter.html">Unit Converter</a> · <a href="/compound-interest-calculator.html">Compound Interest Calculator</a> · <a href="/image-resizer.html">Image Resizer</a></p>
+<p style="margin-top:10px;line-height:2"><b style="color:#fff">Guides:</b> <a href="/how-to-compress-photo-to-exact-kb.html">Compress a Photo to an Exact KB Size</a> · <a href="/how-to-make-passport-photo-at-home.html">Make a Passport Photo at Home</a> · <a href="/how-emi-is-calculated.html">How EMI Is Calculated</a> · <a href="/how-to-create-a-strong-password.html">Create a Strong Password</a> · <a href="/how-to-calculate-percentage-from-marks.html">Calculate Percentage from Marks</a> · <a href="/how-to-check-age-for-job-cutoff.html">Check Your Age Against a Job Cut-Off</a> · <a href="/how-to-make-qr-code-for-shop.html">Make a QR Code for Your Shop or Menu</a> · <a href="/how-to-count-words-for-essay.html">Count Words for an Essay or Assignment</a> · <a href="/how-to-calculate-days-between-dates.html">Calculate Days Between Two Dates</a></p>
+</div>
+<p><b style="color:#fff">SSToolHub</b> — Free Online Tools — Fast, Private, No Sign-Up</p>
+<p style="margin-top:8px"><a href="/about.html">About</a>·<a href="/privacy-policy.html">Privacy Policy</a>·<a href="/terms.html">Terms of Use</a>·<a href="/disclaimer.html">Disclaimer</a>·<a href="/contact.html">Contact</a></p>
+<p style="margin-top:8px;color:#8fb8a6">Every tool runs in your browser. Your files and data never leave your device.</p>
+<p style="margin-top:8px;color:#8fb8a6;font-size:13px">Featured on <a href="https://fazier.com" target="_blank" rel="noopener" style="color:#8fb8a6;margin:0;text-decoration:underline">Fazier</a></p>
+</footer>
+<script></script>
+</body>
+</html>
