@@ -283,7 +283,7 @@ h1.page{font-size:25px}
      const ext=type==='image/png'?'png':'jpg';
      res.className='result show';
      res.innerHTML='<div class="big">Resized to '+w+' × '+h+' — '+(b.size/1024).toFixed(1)+' KB</div>'+
-     '<p style="margin:8px 0"><img class="prev" src="'+url+'"></p>'+
+     '<p style="margin:8px 0"><img class="prev" alt="Preview of your selected image" src="'+url+'"></p>'+
      '<a href="'+url+'" download="resized.'+ext+'"><button class="btn alt">⬇ Download Image</button></a>';},type,0.92);}
  </script>
 </body>

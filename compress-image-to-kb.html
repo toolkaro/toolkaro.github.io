@@ -239,7 +239,7 @@ h1.page{font-size:25px}
    const url=URL.createObjectURL(blob);
    el.className='result show';
    el.innerHTML='<div class="big">'+(blob.size/1024).toFixed(1)+' KB — ready!</div>'+
-   '<p style="margin:8px 0"><img class="prev" src="'+url+'"></p>'+
+   '<p style="margin:8px 0"><img class="prev" alt="Preview of your selected image" src="'+url+'"></p>'+
    '<a href="'+url+'" download="compressed.jpg"><button class="btn alt">⬇ Download Image</button></a>';}
 
  document.getElementById('preset').addEventListener('change',e=>{
